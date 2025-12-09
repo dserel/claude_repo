@@ -1,0 +1,79 @@
+{
+  "name": "WhatsApp to Trello",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "whatsapp-webhook",
+        "options": {}
+      },
+      "id": "c0b3f7e8-5a1d-4e2f-8c9a-1b2c3d4e5f6a",
+      "name": "WhatsApp Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "whatsapp-webhook"
+    },
+    {
+      "parameters": {
+        "resource": "card",
+        "operation": "create",
+        "boardId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": ""
+        },
+        "listId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": ""
+        },
+        "name": "={{ $json.body.entry[0].changes[0].value.messages[0].from }} - {{ $json.body.entry[0].changes[0].value.messages[0].timestamp }}",
+        "additionalFields": {
+          "description": "=**From:** {{ $json.body.entry[0].changes[0].value.messages[0].from }}\n**Message Type:** {{ $json.body.entry[0].changes[0].value.messages[0].type }}\n**Timestamp:** {{ $json.body.entry[0].changes[0].value.messages[0].timestamp }}\n\n**Message:**\n{{ $json.body.entry[0].changes[0].value.messages[0].text?.body || 'No text content' }}\n\n**Contact Name:** {{ $json.body.entry[0].changes[0].value.contacts[0].profile.name }}\n**WhatsApp ID:** {{ $json.body.entry[0].changes[0].value.messages[0].id }}"
+        }
+      },
+      "id": "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+      "name": "Create Trello Card",
+      "type": "n8n-nodes-base.trello",
+      "typeVersion": 1,
+      "position": [
+        470,
+        300
+      ],
+      "credentials": {
+        "trelloApi": {
+          "id": "1",
+          "name": "Trello account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Create Trello Card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "id": "1",
+  "meta": {
+    "instanceId": "n8n-instance"
+  },
+  "tags": []
+}
