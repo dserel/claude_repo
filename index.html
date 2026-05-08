@@ -1,479 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Revolutionary sports technology to elevate your performance and transform your training">
-    <title>AthleteEdge - Next Generation Sports Technology</title>
+    <title>Ιστορικό Ομάδων - Διαιτητών | Μπάσκετ</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
+    <header class="app-header">
         <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo">
-                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                        <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                        <circle cx="16" cy="16" r="4" fill="currentColor"/>
-                    </svg>
-                    <span>AthleteEdge</span>
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">🏀</span>
+                <div>
+                    <h1>Ιστορικό Ομάδων &amp; Διαιτητών</h1>
+                    <p class="brand-sub">Δες το ρεκόρ νικών/ηττών μιας ομάδας με συγκεκριμένους διαιτητές</p>
                 </div>
-                <ul class="nav-links">
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#technology">Technology</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                </ul>
-                <div class="nav-actions">
-                    <button class="btn-secondary">Sign In</button>
-                    <button class="btn-primary">Get Started</button>
-                </div>
-                <button class="mobile-menu-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-background">
-            <div class="gradient-orb orb-1"></div>
-            <div class="gradient-orb orb-2"></div>
-            <div class="gradient-orb orb-3"></div>
-        </div>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <span class="badge-icon">🚀</span>
-                    <span>Trusted by 10,000+ Athletes Worldwide</span>
-                </div>
-                <h1 class="hero-title">
-                    Transform Your Athletic Performance with
-                    <span class="gradient-text">AI-Powered Technology</span>
-                </h1>
-                <p class="hero-description">
-                    Revolutionary wearable technology and real-time analytics that help athletes train smarter,
-                    recover faster, and perform at their peak. Join the future of sports performance.
-                </p>
-                <div class="hero-actions">
-                    <button class="btn-primary btn-large">
-                        Start Free Trial
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                    <button class="btn-secondary btn-large">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                            <path d="M6.3 2.84A10 10 0 0 1 17.16 13.7M6.3 2.84L2 2v4.3M6.3 2.84 2 7.14M13.7 17.16A10 10 0 0 1 2.84 6.3M13.7 17.16L18 18v-4.3M13.7 17.16 18 12.86"/>
-                        </svg>
-                        Watch Demo
-                    </button>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <div class="stat-number">98%</div>
-                        <div class="stat-label">Performance Improvement</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">50K+</div>
-                        <div class="stat-label">Active Users</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Real-Time Tracking</div>
-                    </div>
-                </div>
+    <main class="container main-content">
+        <section class="filters card">
+            <div class="filter-group">
+                <label for="team-select">Ομάδες</label>
+                <select id="team-select" multiple size="8" aria-describedby="team-help"></select>
+                <small id="team-help" class="help">Κράτα Ctrl/Cmd για πολλαπλή επιλογή</small>
             </div>
-        </div>
-    </section>
 
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Features</span>
-                <h2 class="section-title">Everything You Need to Excel</h2>
-                <p class="section-description">
-                    Advanced technology designed to give you the competitive edge
-                </p>
+            <div class="filter-group">
+                <label for="referee-select">Διαιτητές</label>
+                <select id="referee-select" multiple size="8" aria-describedby="ref-help"></select>
+                <small id="ref-help" class="help">Κράτα Ctrl/Cmd για πολλαπλή επιλογή</small>
             </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                            <path d="M16 2v28M2 16h28M7 7l18 18M7 25l18-18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">AI Performance Analysis</h3>
-                    <p class="feature-description">
-                        Machine learning algorithms analyze your movements and provide personalized insights to optimize your technique and efficiency.
-                    </p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                            <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/>
-                            <path d="M16 8v8l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Real-Time Monitoring</h3>
-                    <p class="feature-description">
-                        Track heart rate, muscle fatigue, hydration levels, and biomechanics in real-time during training and competition.
-                    </p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                            <rect x="4" y="8" width="24" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
-                            <path d="M4 14h24M12 8V6M20 8V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Recovery Optimization</h3>
-                    <p class="feature-description">
-                        Smart recovery protocols based on your training load, sleep quality, and physiological data to prevent injuries and optimize rest.
-                    </p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                            <path d="M4 20l8-8 6 6 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="12" cy="12" r="2" fill="currentColor"/>
-                            <circle cx="18" cy="18" r="2" fill="currentColor"/>
-                            <circle cx="28" cy="8" r="2" fill="currentColor"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Performance Trends</h3>
-                    <p class="feature-description">
-                        Comprehensive analytics dashboard showing your progress over time with actionable insights and goal tracking.
-                    </p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                            <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="22" cy="22" r="4" stroke="currentColor" stroke-width="2"/>
-                            <path d="M13 13l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Team Collaboration</h3>
-                    <p class="feature-description">
-                        Share data with coaches, trainers, and teammates. Collaborate on training plans and track team performance metrics.
-                    </p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                            <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
-                            <path d="M12 16l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Custom Training Plans</h3>
-                    <p class="feature-description">
-                        AI-generated training programs tailored to your goals, sport, and current fitness level with adaptive progression.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Technology Section -->
-    <section id="technology" class="technology">
-        <div class="container">
-            <div class="technology-content">
-                <div class="technology-text">
-                    <span class="section-label">Technology</span>
-                    <h2 class="section-title">Cutting-Edge Wearable Technology</h2>
-                    <p class="technology-description">
-                        Our flagship sensor combines advanced biometrics, motion tracking, and environmental data
-                        in a lightweight, comfortable design that athletes barely notice.
-                    </p>
-                    <ul class="technology-features">
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
-                                <path d="M6 10l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <span>14-day battery life with rapid charging</span>
-                        </li>
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
-                                <path d="M6 10l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <span>Waterproof up to 50m depth</span>
-                        </li>
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
-                                <path d="M6 10l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <span>Military-grade durability and shock resistance</span>
-                        </li>
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2"/>
-                                <path d="M6 10l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            <span>Multi-sport detection and automatic tracking</span>
-                        </li>
-                    </ul>
-                    <button class="btn-primary">Explore Technology</button>
+            <div class="filter-group filter-options">
+                <label>Λογική διαιτητών</label>
+                <div class="radio-row">
+                    <label class="radio">
+                        <input type="radio" name="ref-mode" value="any" checked>
+                        <span>Οποιοσδήποτε από τους επιλεγμένους</span>
+                    </label>
+                    <label class="radio">
+                        <input type="radio" name="ref-mode" value="all">
+                        <span>Όλοι οι επιλεγμένοι μαζί</span>
+                    </label>
                 </div>
-                <div class="technology-visual">
-                    <div class="device-mockup">
-                        <div class="device-screen">
-                            <div class="metric-display">
-                                <div class="metric">
-                                    <span class="metric-label">Heart Rate</span>
-                                    <span class="metric-value">142 BPM</span>
-                                </div>
-                                <div class="metric">
-                                    <span class="metric-label">Pace</span>
-                                    <span class="metric-value">5:23 /km</span>
-                                </div>
-                                <div class="metric">
-                                    <span class="metric-label">Power</span>
-                                    <span class="metric-value">285W</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Testimonials</span>
-                <h2 class="section-title">Trusted by Elite Athletes</h2>
+                <button id="reset-btn" type="button" class="btn-ghost">Καθαρισμός επιλογών</button>
             </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">★★★★★</div>
-                    <p class="testimonial-text">
-                        "AthleteEdge has completely transformed my training. The real-time feedback helps me make
-                        instant adjustments, and I've seen a 15% improvement in my performance metrics."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">SM</div>
-                        <div class="author-info">
-                            <div class="author-name">Sarah Martinez</div>
-                            <div class="author-title">Professional Triathlete</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">★★★★★</div>
-                    <p class="testimonial-text">
-                        "As a coach, having this level of data on my athletes is game-changing. We can make
-                        data-driven decisions and prevent injuries before they happen."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">JC</div>
-                        <div class="author-info">
-                            <div class="author-name">James Chen</div>
-                            <div class="author-title">Olympic Track Coach</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-rating">★★★★★</div>
-                    <p class="testimonial-text">
-                        "The recovery insights alone are worth it. I'm training harder than ever but with less
-                        fatigue and zero injuries this season."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">EJ</div>
-                        <div class="author-info">
-                            <div class="author-name">Emma Johnson</div>
-                            <div class="author-title">Marathon Runner</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Pricing</span>
-                <h2 class="section-title">Choose Your Plan</h2>
-                <p class="section-description">Start free, upgrade when you're ready</p>
+        <section id="summary" class="summary" aria-live="polite">
+            <div class="empty-state">
+                <p>Επίλεξε τουλάχιστον <strong>μία ομάδα</strong> και <strong>έναν διαιτητή</strong> για να δεις το ιστορικό.</p>
             </div>
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="pricing-header">
-                        <h3 class="pricing-plan">Starter</h3>
-                        <div class="pricing-price">
-                            <span class="price-currency">$</span>
-                            <span class="price-amount">0</span>
-                            <span class="price-period">/month</span>
-                        </div>
-                        <p class="pricing-description">Perfect for beginners</p>
-                    </div>
-                    <ul class="pricing-features">
-                        <li>Basic performance tracking</li>
-                        <li>5 sports profiles</li>
-                        <li>30-day data history</li>
-                        <li>Mobile app access</li>
-                        <li>Community support</li>
-                    </ul>
-                    <button class="btn-secondary btn-full">Get Started</button>
-                </div>
-                <div class="pricing-card pricing-card-featured">
-                    <div class="pricing-badge">Most Popular</div>
-                    <div class="pricing-header">
-                        <h3 class="pricing-plan">Pro</h3>
-                        <div class="pricing-price">
-                            <span class="price-currency">$</span>
-                            <span class="price-amount">29</span>
-                            <span class="price-period">/month</span>
-                        </div>
-                        <p class="pricing-description">For serious athletes</p>
-                    </div>
-                    <ul class="pricing-features">
-                        <li>Advanced AI analysis</li>
-                        <li>Unlimited sports profiles</li>
-                        <li>Unlimited data history</li>
-                        <li>Custom training plans</li>
-                        <li>Recovery optimization</li>
-                        <li>Team collaboration (5 members)</li>
-                        <li>Priority support</li>
-                    </ul>
-                    <button class="btn-primary btn-full">Start Free Trial</button>
-                </div>
-                <div class="pricing-card">
-                    <div class="pricing-header">
-                        <h3 class="pricing-plan">Elite</h3>
-                        <div class="pricing-price">
-                            <span class="price-currency">$</span>
-                            <span class="price-amount">99</span>
-                            <span class="price-period">/month</span>
-                        </div>
-                        <p class="pricing-description">Professional teams</p>
-                    </div>
-                    <ul class="pricing-features">
-                        <li>Everything in Pro</li>
-                        <li>Unlimited team members</li>
-                        <li>Dedicated coach dashboard</li>
-                        <li>API access</li>
-                        <li>Custom integrations</li>
-                        <li>White-label options</li>
-                        <li>24/7 premium support</li>
-                    </ul>
-                    <button class="btn-secondary btn-full">Contact Sales</button>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2 class="cta-title">Ready to Elevate Your Performance?</h2>
-                <p class="cta-description">
-                    Join thousands of athletes already using AthleteEdge to reach their peak potential
-                </p>
-                <div class="cta-actions">
-                    <button class="btn-primary btn-large">Start Your Free Trial</button>
-                    <button class="btn-secondary btn-large">Schedule a Demo</button>
-                </div>
+        <section class="history">
+            <div class="history-header">
+                <h2>Αναλυτικό Ιστορικό Αγώνων</h2>
+                <span id="games-count" class="games-count"></span>
             </div>
-        </div>
-    </section>
+            <div class="table-wrapper">
+                <table id="games-table">
+                    <thead>
+                        <tr>
+                            <th>Ημερομηνία</th>
+                            <th>Γηπεδούχος</th>
+                            <th class="num">Σκορ</th>
+                            <th>Φιλοξενούμενος</th>
+                            <th>Διαιτητές</th>
+                            <th>Αποτέλεσμα</th>
+                        </tr>
+                    </thead>
+                    <tbody id="games-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <footer class="app-footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <div class="footer-logo">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                            <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                            <circle cx="16" cy="16" r="4" fill="currentColor"/>
-                        </svg>
-                        <span>AthleteEdge</span>
-                    </div>
-                    <p class="footer-description">
-                        Empowering athletes with next-generation technology for peak performance.
-                    </p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Twitter">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M6.29 18.25c7.55 0 11.67-6.25 11.67-11.67v-.53c.8-.59 1.49-1.3 2.04-2.13-.75.33-1.54.55-2.36.65a4.12 4.12 0 0 0 1.8-2.27c-.8.48-1.68.81-2.6 1a4.1 4.1 0 0 0-7 3.74 11.65 11.65 0 0 1-8.45-4.3 4.1 4.1 0 0 0 1.27 5.49C2.01 8.2 1.37 8.03.8 7.7v.05a4.1 4.1 0 0 0 3.3 4.03 4.1 4.1 0 0 1-1.86.07 4.1 4.1 0 0 0 3.83 2.85A8.23 8.23 0 0 1 0 16.4a11.62 11.62 0 0 0 6.29 1.84"/>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="LinkedIn">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M4.98 3.5c0 1.38-1.11 2.5-2.48 2.5-1.38 0-2.5-1.12-2.5-2.5C0 2.12 1.12 1 2.5 1c1.37 0 2.48 1.12 2.48 2.5zM5 8H0v12h5V8zm7.982 0H8.014v12h4.969v-6.3c0-4.67 6.029-5.05 6.029 0V20H24V11.75c0-7.88-8.922-7.593-11.018-3.714V8z"/>
-                            </svg>
-                        </a>
-                        <a href="#" aria-label="Instagram">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M10 0C7.284 0 6.944.012 5.877.06 4.813.11 4.086.278 3.45.525a4.92 4.92 0 0 0-1.772 1.153A4.92 4.92 0 0 0 .525 3.45C.278 4.086.109 4.813.06 5.877.012 6.944 0 7.284 0 10s.012 3.056.06 4.123c.05 1.064.218 1.791.465 2.427a4.92 4.92 0 0 0 1.153 1.772 4.92 4.92 0 0 0 1.772 1.153c.636.247 1.363.416 2.427.465 1.067.048 1.407.06 4.123.06s3.056-.012 4.123-.06c1.064-.05 1.791-.218 2.427-.465a4.92 4.92 0 0 0 1.772-1.153 4.92 4.92 0 0 0 1.153-1.772c.247-.636.416-1.363.465-2.427.048-1.067.06-1.407.06-4.123s-.012-3.056-.06-4.123c-.05-1.064-.218-1.791-.465-2.427a4.92 4.92 0 0 0-1.153-1.772A4.92 4.92 0 0 0 16.55.525C15.914.278 15.187.109 14.123.06 13.056.012 12.716 0 10 0zm0 1.802c2.67 0 2.986.01 4.04.058.976.045 1.505.207 1.858.344.466.182.8.398 1.15.748.35.35.566.684.748 1.15.137.353.3.882.344 1.857.048 1.055.058 1.37.058 4.04 0 2.672-.01 2.987-.058 4.042-.045.975-.207 1.504-.344 1.857a3.097 3.097 0 0 1-.748 1.15c-.35.35-.684.566-1.15.748-.353.137-.882.3-1.857.344-1.054.048-1.37.058-4.04.058-2.672 0-2.987-.01-4.042-.058-.975-.045-1.504-.207-1.857-.344a3.097 3.097 0 0 1-1.15-.748 3.097 3.097 0 0 1-.748-1.15c-.137-.353-.3-.882-.344-1.857-.048-1.055-.058-1.37-.058-4.041 0-2.67.01-2.986.058-4.04.045-.976.207-1.505.344-1.858.182-.466.398-.8.748-1.15.35-.35.684-.566 1.15-.748.353-.137.882-.3 1.857-.344 1.055-.048 1.37-.058 4.04-.058zM10 13a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-7.622a4.622 4.622 0 1 0 0 9.244 4.622 4.622 0 0 0 0-9.244zM16.804 4.87a1.08 1.08 0 1 1-2.16 0 1.08 1.08 0 0 1 2.16 0z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h4 class="footer-heading">Product</h4>
-                    <ul class="footer-links">
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#technology">Technology</a></li>
-                        <li><a href="#pricing">Pricing</a></li>
-                        <li><a href="#">Integrations</a></li>
-                        <li><a href="#">API</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4 class="footer-heading">Company</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Press</a></li>
-                        <li><a href="#">Partners</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4 class="footer-heading">Resources</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Documentation</a></li>
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Community</a></li>
-                        <li><a href="#">Webinars</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h4 class="footer-heading">Legal</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="#">Cookie Policy</a></li>
-                        <li><a href="#">Security</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 AthleteEdge. All rights reserved.</p>
-            </div>
+            <small>Τα δεδομένα είναι ενδεικτικά. Ενημέρωσε το <code>data.js</code> για πραγματικά αρχεία.</small>
         </div>
     </footer>
 
+    <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
